@@ -1,0 +1,30 @@
+* { box-sizing: border-box; }
+body { background:#f3f4f6; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; height:100vh; display:flex; align-items:center; justify-content:center; margin:0; }
+.calculator { background:linear-gradient(180deg,#ffffff,#f7fafc); width:320px; border-radius:12px; box-shadow:0 6px 18px rgba(10,20,40,0.12); padding:16px; }
+.display { width:100%; height:56px; font-size:24px; padding:8px 12px; border-radius:8px; border:1px solid #e6e9ee; margin-bottom:12px; text-align:right; }
+.buttons { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+button { height:56px; font-size:18px; border-radius:8px; border:0; background:#eef2f7; cursor:pointer; box-shadow:inset 0 -2px 0 rgba(0,0,0,0.03); }
+button:active { transform:translateY(1px); }
+button[data-action="equals"] { background:#2563eb; color:#fff; }
+button[data-action="clear"] { background:#ef4444; color:#fff; }
+button[data-action="back"] { background:#f59e0b; color:#fff; }
+.span-2 { grid-column: span 2; }
+@media (max-width:360px){ .calculator{ width:92vw } }
+
+/* History panel */
+.history { margin-top:12px; background:#ffffff; border:1px solid #eef2f7; border-radius:8px; padding:8px; }
+.history-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+.history-header button { background:#efefef; border:0; padding:6px 8px; border-radius:6px; cursor:pointer; }
+.history-list { list-style:none; padding:0; margin:0; max-height:160px; overflow:auto; }
+.history-list li { padding:8px 6px; border-radius:6px; cursor:pointer; display:flex; justify-content:space-between; gap:8px; }
+.history-list li:hover { background:#f1f5f9; }
+.history-expr { color:#374151; font-size:14px; }
+.history-res { color:#0f172a; font-weight:600; }
+.history-empty { color:#9ca3af; padding:8px; }
+
+/* Scientific panel and toggle */
+.controls { display:flex; justify-content:flex-end; margin-bottom:8px; }
+.controls button { background:#e6eefc; border:0; padding:6px 10px; border-radius:8px; cursor:pointer; }
+.scientific { display:none; grid-template-columns:repeat(5,1fr); gap:8px; margin-top:8px; }
+.calculator.sci-open .scientific { display:grid; }
+.scientific button { height:44px; font-size:14px; background:#f3f6fb; }
