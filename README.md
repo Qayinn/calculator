@@ -42,11 +42,3 @@ python -m http.server 8000
 - Click a scientific button to insert the corresponding token (they insert `sin(`, `sqrt(`, `^`, etc.).
 
 The calculator converts these tokens to `Math.*` calls before evaluating (for example `sin(0)` becomes `Math.sin(0)`).
-
-## Next ideas
-
-- Add history log
-- Add scientific functions (sin, cos, pow)
-- Add theming (dark/light)
-
-If you want any of these, tell me which and I'll add them.
